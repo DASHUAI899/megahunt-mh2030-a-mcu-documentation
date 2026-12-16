@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Make: Build",
+            "type": "shell",
+            "command": "make",
+            "args": ["-j4"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Make: Clean",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure (Ninja)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["-B", "build-cmake", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Debug"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure & Build (Ninja)",
+            "dependsOn": "CMake: Configure (Ninja)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "build-cmake"],
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

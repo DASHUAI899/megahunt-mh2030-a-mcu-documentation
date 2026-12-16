@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "name": "MH2030A_GCC",
+            "includePath": [
+                "${workspaceFolder}/../inc",
+                "${workspaceFolder}/../../BSP",
+                "${workspaceFolder}/../../Libraries/CMSIS/Include",
+                "${workspaceFolder}/../../Libraries/Device/MH2030A/Include",
+                "${workspaceFolder}/../../Libraries/MH2030ALib/inc"
+            ],
+            "defines": [
+                "MH2030A_USE_STDPERIPH",
+                "ARM_MATH_CM0"
+            ],
+            "compilerPath": "arm-none-eabi-gcc",
+            "cStandard": "gnu11",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}
